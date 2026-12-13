@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Computer Laboratory Simulator</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    >
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div id="login">
+      <form id="lf" class="lc">
+        <div class="lhead">
+          <span class="logo" aria-hidden="true"></span>
+          <div>
+            <h1>Instructor sign in</h1>
+            <p class="muted">Computer Laboratory 1 · Surigao del Norte State University</p>
+          </div>
+        </div>
+        <div class="lgrid">
+          <div><label for="lu">Username</label><input id="lu" autocomplete="username"></div>
+          <div><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password"></div>
+          <div><label for="login-subject">Subject</label><input id="login-subject" placeholder="Enter class subject" required></div>
+          <div><label for="login-section">Section</label><select id="login-section" required></select></div>
+        </div>
+        <p id="le" role="alert"></p>
+        <button class="p">Sign in</button>
+        <small class="muted">Demo login: instructor / lab123</small>
+      </form>
+    </div>
+
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <div>
+          <h1>Computer Laboratory 1</h1>
+          <p>Surigao del Norte State University · Instructor console</p>
+        </div>
+      </div>
+      <div class="meta">
+        <span id="clock"></span>
+        <button class="who" id="prof" title="Instructor profile"><span class="avatar" id="pav"></span><span id="pnm"></span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="plan" aria-labelledby="floor-title">
+        <div class="ph">
+          <h2 id="floor-title">Floor plan</h2>
+          <span id="cls"></span>
+        </div>
+        <div class="room" id="room"></div>
+        <div class="legend">
+          <span><i class="legend-on"></i>Occupied</span>
+          <span><i class="legend-off"></i>Vacant</span>
+          <span><i class="legend-warn"></i>Under maintenance</span>
+          <span><i class="legend-lock"></i>Screen locked</span>
+          <span>Dashed outline: off-task</span>
+        </div>
+      </section>
+
+      <aside>
+        <div class="card"><div class="stats" id="stats"></div></div>
+        <div class="card btns">
+          <button class="p" id="om">Main PC status board</button>
+          <button id="ol">Session log</button>
+          <button class="span-two" id="oa">Class attendance</button>
+          <button class="span-two" id="dc">Dismiss class</button>
+          <label class="simulation-toggle">
+            <input type="checkbox" id="sim" checked>
+            Simulate other students arriving
+          </label>
+          <label class="simulation-toggle">
+            Demo scenario
+            <select id="scn">
+              <option value="all">All students present</option>
+              <option value="some">Some students absent</option>
+              <option value="mixed" selected>Some late and some absent</option>
+            </select>
+          </label>
+          <button class="span-two" id="rd">Restart demo</button>
+        </div>
+        <div class="card">
+          <h2>Activity</h2>
+          <ul id="log"></ul>
+        </div>
+      </aside>
+    </main>
+
+    <dialog id="dlg2">
+      <div class="th"><b>Session log</b><button id="x2">Close</button></div>
+      <div class="pad dialog-content">
+        <div class="row action-row">
+          <button id="csv">Download CSV</button>
+          <button id="clr">Clear finished</button>
+        </div>
+        <div class="table-scroll"><table id="lt"></table></div>
+      </div>
+    </dialog>
+
+    <dialog id="dlg4">
+      <div class="th"><b>Class attendance</b><button id="x4">Close</button></div>
+      <div class="pad dialog-content">
+        <div class="fg">
+          <label>Section<select id="asec"></select></label>
+          <label>Subject<select id="asub"></select></label>
+          <label>Class start<input type="time" id="ast"></label>
+          <label>Present until (minutes after start)<input type="number" id="agr" min="0" max="120"></label>
+          <label>Late until (minutes after start)<input type="number" id="alt" min="0" max="240"></label>
+        </div>
+        <p class="cutoff-note" id="acut"></p>
+        <div class="stats attendance-summary" id="asum"></div>
+        <div class="row action-row">
+          <button id="acsv">Export CSV</button>
+          <button id="astn">Start class now</button>
+          <button id="arst">Reset changes</button>
+        </div>
+        <div class="table-scroll attendance-table"><table id="at"></table></div>
+        <div id="aflag" class="flag-list"></div>
+        <p><small>Click a status to change it by hand (Present, Late, Absent, Excused). <span id="aot"></span></small></p>
+      </div>
+    </dialog>
+
+    <dialog id="dlg5">
+      <div class="th"><b>Instructor profile</b><button id="x5">Close</button></div>
+      <div class="pad dialog-content">
+        <div class="profile-head">
+          <span class="avatar big" id="pbig"></span>
+          <div><b id="pshow"></b><br><small id="ptitle"></small></div>
+        </div>
+        <div class="fg">
+          <label>Full name<input id="pfn" autocomplete="name"></label>
+          <label>Position<input id="pft"></label>
+          <label>Department<input id="pfd" placeholder="e.g. College of Computing Studies"></label>
+          <label>Email<input id="pfe" type="email" autocomplete="email"></label>
+        </div>
+        <div class="row action-row profile-actions">
+          <button class="p" id="pfs">Save profile</button>
+          <small id="pmsg"></small>
+        </div>
+        <dl class="pfacts" id="pfacts"></dl>
+        <div class="row action-row"><button id="so">Sign out</button></div>
+      </div>
+    </dialog>
+
+    <dialog id="dlg">
+      <div class="th"><b id="ttl"></b><button id="x">Close</button></div>
+      <div id="body"></div>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
